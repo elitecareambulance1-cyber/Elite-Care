@@ -79,6 +79,24 @@ function initNav() {
 ───────────────────────────────────────────── */
 function submitBooking(event) {
   event.preventDefault();
+
+  // --- Rate limiting (30s per session) ---
+  const lastSubmit = sessionStorage.getItem('elitecare_last_booking');
+  const now = Date.now();
+  if (lastSubmit && now - parseInt(lastSubmit, 10) < 30000) {
+    alert('⚠️ الرجاء الانتظار 30 ثانية قبل إرسال طلب آخر.');
+    return false;
+  }
+
+  // --- Honeypot check (dynamic name field must be empty) ---
+  const form = document.getElementById('bookingForm');
+  const hpField = form ? form.querySelector('input[style*="display:none"]') : null;
+  if (hpField && hpField.value !== '') {
+    // Bot detected - silently fail but appear to succeed
+    console.warn('[EliteCare] Honeypot triggered');
+    return false;
+  }
+
   const name    = document.getElementById('bName').value.trim();
   const phoneEl = document.getElementById('bPhone');
   const phone   = phoneEl.value.trim();
@@ -103,7 +121,7 @@ function submitBooking(event) {
       hint.className = 'field-error';
       phoneEl.parentElement.appendChild(hint);
     }
-    hint.textContent = '⚠️ رقم غير صحيح — أدخل رقم موبايل مصري (مثال: 01012345678)';
+    hint.textContent = '⚠️ رقم غير صحيح — أدخل رقم موبايل مصري (مثال: 01xxxxxxxxx)';
     phoneEl.focus();
     return false;
   }
@@ -122,7 +140,7 @@ function submitBooking(event) {
 ⏰ الوقت: ${time}
 📝 ملاحظات: ${msg || '—'}`;
 
-  const waUrl = `https://wa.me/201111456662?text=${encodeURIComponent(text)}`;
+  const waUrl = `https://wa.me/201060349212?text=${encodeURIComponent(text)}`;
 
   // Send email via FormSubmit (free, no account needed)
   const formData = new FormData();
@@ -142,7 +160,7 @@ function submitBooking(event) {
     body: formData
   }).catch(() => {
     console.error('[EliteCare] FormSubmit failed — user notified');
-    alert('⚠️ تعذر إرسال الطلب عبر الموقع.\nاتصل فورًا: 01060349212 أو راسلنا واتساب');
+    alert('⚠️ تعذر إرسال الطلب عبر الموقع.\nاتصل فورًا: 01111456662 أو راسلنا واتساب');
   });
 
   if (typeof gtag === 'function') {
@@ -152,6 +170,9 @@ function submitBooking(event) {
       value: 1
     });
   }
+
+  // Record successful submit for rate limiting
+  sessionStorage.setItem('elitecare_last_booking', Date.now().toString());
 
   window.open(waUrl, '_blank', 'noopener,noreferrer');
   return false;

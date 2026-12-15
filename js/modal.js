@@ -13,7 +13,7 @@ const Modal = (() => {
   let overlay, sheet, closeBtn, floatBtn, submitBtn;
   let formSection, successSection;
 
-  const WHATSAPP_NUMBER = '201111456662';
+  const WHATSAPP_NUMBER = '201060349212';
 
   /* ─────────────────────────────────
      OPEN
