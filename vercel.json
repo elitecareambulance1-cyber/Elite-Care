@@ -29,6 +29,10 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
     }
   ],
+  "redirects": [
+    { "source": "/services/oxygen-delivery",  "destination": "/services/", "permanent": true },
+    { "source": "/services/oxygen-delivery/", "destination": "/services/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/cairo",               "destination": "/cairo/cairo-hub.html" },
     { "source": "/cairo/",              "destination": "/cairo/cairo-hub.html" },
@@ -72,8 +76,6 @@
     { "source": "/services/doctor-home-visit/", "destination": "/services/doctor-home-visit.html" },
     { "source": "/services/medical-equipment",  "destination": "/services/medical-equipment.html" },
     { "source": "/services/medical-equipment/", "destination": "/services/medical-equipment.html" },
-    { "source": "/services/oxygen-delivery",   "destination": "/services/oxygen-delivery.html" },
-    { "source": "/services/oxygen-delivery/",  "destination": "/services/oxygen-delivery.html" },
     { "source": "/services/event-coverage",    "destination": "/services/event-coverage.html" },
     { "source": "/services/event-coverage/",   "destination": "/services/event-coverage.html" },
     { "source": "/services/labs",              "destination": "/services/labs.html" },
