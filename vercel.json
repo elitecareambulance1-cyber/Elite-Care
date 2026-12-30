@@ -146,6 +146,8 @@
     { "source": "/areas/upper-egypt/",       "destination": "/areas/upper-egypt.html" },
     { "source": "/pricing",                  "destination": "/pricing/index.html" },
     { "source": "/pricing/",                 "destination": "/pricing/index.html" },
+  { "source": "/qr",   "destination": "/qr/index.html" },
+  { "source": "/qr/",  "destination": "/qr/index.html" },
   { "source": "/404", "destination": "/404.html" },
   { "source": "/404/", "destination": "/404.html" }
   ]
